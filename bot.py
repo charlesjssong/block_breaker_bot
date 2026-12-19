@@ -9,6 +9,7 @@ with sync_playwright() as p:
     page.wait_for_timeout(500)
     page.keyboard.up("ArrowRight")
     for i in range(5):
+        page.keyboard.press("ArrowUpx")
         page.keyboard.down("ArrowLeft")
         page.wait_for_timeout(1000)
         page.keyboard.up("ArrowLeft")
@@ -16,5 +17,6 @@ with sync_playwright() as p:
         page.wait_for_timeout(1000)
         page.keyboard.up("ArrowRight")
         
-    page.wait_for_timeout(600000)
+    page.screenshot(path="game.png")
+    page.wait_for_timeout(60000000000)
     browser.close()
