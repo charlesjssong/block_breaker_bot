@@ -8,15 +8,18 @@ with sync_playwright() as p:
     page.keyboard.down("ArrowRight")
     page.wait_for_timeout(500)
     page.keyboard.up("ArrowRight")
+    page.keyboard.press("ArrowUp")
+    page.wait_for_timeout(300)
+    page.screenshot(path="game.png")
     for i in range(5):
-        page.keyboard.press("ArrowUpx")
         page.keyboard.down("ArrowLeft")
         page.wait_for_timeout(1000)
         page.keyboard.up("ArrowLeft")
         page.keyboard.down("ArrowRight")
         page.wait_for_timeout(1000)
         page.keyboard.up("ArrowRight")
-        
-    page.screenshot(path="game.png")
-    page.wait_for_timeout(60000000000)
+
+    
+    print("photo taken")
+    page.wait_for_timeout(18000000)
     browser.close()
