@@ -1,12 +1,14 @@
 from PIL import Image
 img = Image.open("game.png")
 print(img.size)
-for y in range(102, 660):
-    
-    for x in range(345, 866):
+white_xs=[]
+ball_xs = []
+for y in range(615, 616):
+    for x in range(0, img.width):
         colour = img.getpixel((x, y))
         if colour[0] > 200:
-            print(x,y)
-    
+            white_xs.append(x)
+            paddle_x = (white_xs[0] + white_xs[-1]) / 2
+            print(paddle_x)
             
       
