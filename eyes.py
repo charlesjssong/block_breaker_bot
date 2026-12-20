@@ -17,6 +17,11 @@ for y in range(102, 605):
             ball_xs.append(x)
 print(ball_xs)
 print(len(ball_xs))
-    
-            
-      
+ball_x = sum(ball_xs) / len(ball_xs)
+print(ball_x)
+if ball_x < paddle_x:
+    print("Move paddle left")
+elif ball_x == paddle_x:
+    print("Paddle is at the right position")
+else:
+    print("Move paddle right")

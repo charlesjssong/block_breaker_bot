@@ -1,5 +1,5 @@
-ball_x = 300
-paddle_x = 300
+ball_x = 561
+paddle_x = 842.5
 if ball_x < paddle_x:
     print("Move paddle left")
 elif ball_x == paddle_x:
