@@ -4,7 +4,7 @@ print(img.size)
 white_xs=[]
 ball_xs = []
 for y in range(615, 616):
-    for x in range(345, 866):
+    for x in range(345, 940):
         colour = img.getpixel((x, y))
         if colour[0] > 200:
             white_xs.append(x)
