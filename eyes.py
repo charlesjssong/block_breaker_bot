@@ -10,11 +10,11 @@ for y in range(615, 616):
             white_xs.append(x)
 paddle_x = (white_xs[0] + white_xs[-1]) / 2
 print(paddle_x)
-for y in range(102, 605):
-    for x in range(345, 866):
+for y in range(104, 605):
+    for x in range(345, 940):
         colour = img.getpixel((x, y))
         if colour[0] > 200 and colour[1] > 200 and colour[2] > 200:
-            ball_xs.append(x)
+            ball_xs.append(x)       
 print(ball_xs)
 print(len(ball_xs))
 ball_x = sum(ball_xs) / len(ball_xs)
