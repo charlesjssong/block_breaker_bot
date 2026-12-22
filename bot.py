@@ -1,3 +1,5 @@
+from eyes import get_position
+ball_x, paddle_x = get_position()
 from playwright.sync_api import sync_playwright
 
 with sync_playwright() as p:
