@@ -6,13 +6,11 @@ with sync_playwright() as p:
     page = browser.new_page()
     page.goto("https://www.google.com/fbx?fbx=block_breaker")
     print(page.title())
-    page.keyboard.down("ArrowRight")
-    page.wait_for_timeout(500)
-    page.keyboard.up("ArrowRight")
     page.keyboard.press("ArrowUp")
     page.wait_for_timeout(300)
-    for i in range(5):
+    for i in range(1000):
         page.screenshot(path="game.png")
+        page.keyboard.press("ArrowUp")
         ball_x, paddle_x = get_position()
         if ball_x < paddle_x:
             page.keyboard.down("ArrowLeft")

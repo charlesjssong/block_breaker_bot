@@ -17,8 +17,11 @@ def get_position():
             if colour[0] > 200 and colour[1] > 200 and colour[2] > 200:
                 ball_xs.append(x)       
     print(ball_xs)
-    print(len(ball_xs))                                                                                                
-    ball_x = sum(ball_xs) / len(ball_xs)
+    print(len(ball_xs))
+    if len(ball_xs) == 0:
+        ball_x = 561
+    else:
+        ball_x = sum(ball_xs) / len(ball_xs)
     print(ball_x)
     if ball_x < paddle_x:
         print("Move paddle left")
@@ -26,5 +29,5 @@ def get_position():
         print("Paddle is at the right position")
     else:
         print("Move paddle right")
-        return ball_x, paddle_x
+    return ball_x, paddle_x
 print(get_position())
