@@ -10,8 +10,8 @@ with sync_playwright() as p:
     page.keyboard.up("ArrowRight")
     page.keyboard.press("ArrowUp")
     page.wait_for_timeout(300)
-    page.screenshot(path="game.png")
     for i in range(5):
+        page.screenshot(path="game.png")
         page.keyboard.down("ArrowLeft")
         page.wait_for_timeout(1000)
         page.keyboard.up("ArrowLeft")
