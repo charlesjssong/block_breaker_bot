@@ -10,7 +10,7 @@ with sync_playwright() as p:
     page.wait_for_timeout(300)
     for i in range(1000):
         page.screenshot(path="game.png")
-        page.keyboard.press("ArrowUp")
+        page.keyboard.press("ArrowUp") ###delete this line if you want to play the game yourself
         ball_x, paddle_x = get_position()
         if ball_x < paddle_x:
             page.keyboard.down("ArrowLeft")

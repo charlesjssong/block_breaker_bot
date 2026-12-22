@@ -30,4 +30,3 @@ def get_position():
     else:
         print("Move paddle right")
     return ball_x, paddle_x
-print(get_position())
