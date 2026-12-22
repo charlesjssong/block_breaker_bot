@@ -1,5 +1,4 @@
 from eyes import get_position
-ball_x, paddle_x = get_position()
 from playwright.sync_api import sync_playwright
 
 with sync_playwright() as p:
@@ -14,13 +13,17 @@ with sync_playwright() as p:
     page.wait_for_timeout(300)
     for i in range(5):
         page.screenshot(path="game.png")
-        page.keyboard.down("ArrowLeft")
-        page.wait_for_timeout(1000)
-        page.keyboard.up("ArrowLeft")
-        page.keyboard.down("ArrowRight")
-        page.wait_for_timeout(1000)
-        page.keyboard.up("ArrowRight")
-
+        ball_x, paddle_x = get_position()
+        if ball_x < paddle_x:
+            page.keyboard.down("ArrowLeft")
+            page.wait_for_timeout(100)
+            page.keyboard.up("ArrowLeft")
+        elif ball_x == paddle_x:
+            page.wait_for_timeout(100)
+        else:
+            page.keyboard.down("ArrowRight")
+            page.wait_for_timeout(100)
+            page.keyboard.up("ArrowRight")
     
     print("photo taken")
     page.wait_for_timeout(18000000)
