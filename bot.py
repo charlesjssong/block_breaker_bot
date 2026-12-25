@@ -13,14 +13,15 @@ with sync_playwright() as p:
         page.keyboard.press("ArrowUp") ###delete this line if you want to play the game yourself
         ball_x, ball_y, paddle_x = get_position()
         if ball_x < paddle_x - 40:
+            page.keyboard.up("ArrowRight")
             page.keyboard.down("ArrowLeft")
-            page.wait_for_timeout(100)
+        elif ball_x < paddle_x + 40:
             page.keyboard.up("ArrowLeft")
+            page.keyboard.up("ArrowRight")
             page.wait_for_timeout(30)
         else:
+            page.keyboard.up("ArrowLeft")
             page.keyboard.down("ArrowRight")
-            page.wait_for_timeout(100)
-            page.keyboard.up("ArrowRight")
     
     print("photo taken")
     page.wait_for_timeout(18000000)
