@@ -14,13 +14,12 @@ with sync_playwright() as p:
         ball_x, ball_y, paddle_x = get_position()
         if ball_x < paddle_x - 40:
             page.keyboard.down("ArrowLeft")
-            page.wait_for_timeout(30)
+            page.wait_for_timeout(100)
             page.keyboard.up("ArrowLeft")
-        elif ball_x > paddle_x + 40:
-            page.wait_for_timeout(500)
+            page.wait_for_timeout(30)
         else:
             page.keyboard.down("ArrowRight")
-            page.wait_for_timeout(30)
+            page.wait_for_timeout(100)
             page.keyboard.up("ArrowRight")
     
     print("photo taken")
