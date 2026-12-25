@@ -1,6 +1,6 @@
 from PIL import Image
 def get_position():
-    img = Image.open("game.png")
+    img = Image.open("game.png").resize((1280, 720), Image.NEAREST)
     print(img.size)
     white_xs=[]
     ball_xs = []
