@@ -12,10 +12,10 @@ with sync_playwright() as p:
         screenshot = page.screenshot(path="game.png")
         page.keyboard.press("ArrowUp") ###delete this line if you want to play the game yourself
         ball_x, ball_y, paddle_x = get_position()
-        if ball_x < paddle_x - 20:
+        if ball_x < paddle_x - 60:
             page.keyboard.up("ArrowRight")
             page.keyboard.down("ArrowLeft")
-        elif ball_x < paddle_x + 20:
+        elif ball_x < paddle_x + 60:
             page.keyboard.up("ArrowLeft")
             page.keyboard.up("ArrowRight")
             page.wait_for_timeout(30)
